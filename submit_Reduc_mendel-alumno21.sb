@@ -7,21 +7,14 @@
 
 module load anaconda/2025.06
 
-VALUE=100000000
+export REDUC_VALUE=${1:-100000000}
 
 for cores in 1 2 4 8; do
-    echo "=========================================="
-    echo "Ejecutando con VALUE=${VALUE} y CORES=${cores}"
-    echo "=========================================="
-    export REDUC_VALUE=${VALUE}
     export REDUC_THREADS=${cores}
-    export OMP_NUM_THREADS=${cores}
     export NUMBA_NUM_THREADS=${cores}
-
+    export OMP_NUM_THREADS=${cores}
     jupyter nbconvert --to notebook --execute \
-        --KernelManager.kernel_name=python3 \
-        --ExecutePreprocessor.enabled=True \
-        --ExecutePreprocessor.timeout=600 \
+        --ExecutePreprocessor.timeout=1800 \
         --output ejecucion_cores_${cores}.ipynb \
-        reducoperation-array-par-alumno21.ipynb
+        reduc-operation-array-par-alumno21.ipynb
 done
