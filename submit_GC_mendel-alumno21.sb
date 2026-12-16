@@ -1,0 +1,29 @@
+#!/bin/bash
+#SBATCH --job-name=gc_par_a21
+#SBATCH --partition=hpc-bio-mendel
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --time=00:30:00
+#SBATCH --output=gc_mendel-%j.out
+#SBATCH --error=gc_mendel-%j.err
+# Opcional (descomenta y pon tu correo si quieres aviso al terminar):
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=tu_correo@ejemplo.com
+
+module load anaconda/2025.06
+cd /machines/mendel/home/alumno21/lab-py-advan
+
+for CORES in 1 2 4 8; do
+    echo "=========================================="
+    echo "Ejecutando GC_content con CORES=${CORES}"
+    echo "=========================================="
+    export GC_CORES=${CORES}
+    export SLURM_CPUS_PER_TASK=${CORES}
+    export NUMBA_NUM_THREADS=${CORES}
+    export OMP_NUM_THREADS=${CORES}
+    jupyter nbconvert --to notebook --execute \
+        --KernelManager.kernel_name=python3 \
+        --ExecutePreprocessor.timeout=1800 \
+        --output "gc_ejecucion_cores_${CORES}.ipynb" \
+        GC_content-par-solution-alumno21.ipynb
+done
