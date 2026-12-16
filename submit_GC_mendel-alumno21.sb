@@ -1,6 +1,5 @@
 #!/bin/bash
 #SBATCH --chdir=/home/alumno21/lab-py-advan
-#SBATCH --chdir=/home/alumno21/lab-py-advan
 #SBATCH --job-name=gc_par_a21
 #SBATCH --partition=hpc-bio-mendel
 #SBATCH --ntasks=1
