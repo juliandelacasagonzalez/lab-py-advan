@@ -1,1 +1,3 @@
-# lab-py-advanPráctica de Python en paralelo (Laboratorio 5).
+# lab-py-advan
+
+Práctica de Python en paralelo (Laboratorio 5).
